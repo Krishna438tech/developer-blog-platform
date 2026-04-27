@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= post.title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="container">
+  <div class="card">
+    <h1><%= post.title %></h1>
+    <p><%= post.content %></p>
+
+    <p><b>Author:</b> <%= post.author.name %></p>
+    <p><b>Email:</b> <%= post.author.email %></p>
+
+    <form action="/posts/<%= post._id %>/like" method="POST">
+      <button class="btn" type="submit">
+        Like / Unlike (<%= post.likes.length %>)
+      </button>
+    </form>
+
+    <br>
+
+    <% if (user && post.author._id.toString() === user._id.toString()) { %>
+      <a class="btn" href="/posts/<%= post._id %>/edit">Edit</a>
+
+      <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline;">
+        <button class="btn" type="submit">Delete</button>
+      </form>
+    <% } %>
+  </div>
+
+  <div class="card">
+    <h2>Comments</h2>
+
+    <form action="/posts/<%= post._id %>/comment" method="POST">
+      <input type="text" name="text" placeholder="Write comment" required>
+      <button class="btn" type="submit">Add Comment</button>
+    </form>
+
+    <br>
+
+    <% post.comments.forEach(comment => { %>
+      <p>
+        <b><%= comment.user ? comment.user.name : "User" %>:</b>
+        <%= comment.text %>
+      </p>
+    <% }) %>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+</html>

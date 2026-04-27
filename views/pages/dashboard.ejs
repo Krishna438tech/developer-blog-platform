@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <%- include("../partials/navbar") %>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Welcome, <%= user.name %></h1>
+      <p>Write, share and manage your developer blogs.</p>
+    </div>
+
+    <!-- Search form: All Blog Posts ke upar -->
+    <form action="/dashboard" method="GET" style="margin-bottom:20px;">
+      <input type="text" name="search" placeholder="Search posts" value="<%= search %>">
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <h2 style="margin-bottom:20px;">All Blog Posts</h2>
+
+    <% if (posts.length === 0) { %>
+      <div class="card">
+        <p>No posts available.</p>
+      </div>
+    <% } %>
+
+    <% posts.forEach(post => { %>
+      <div class="card">
+        <h3><%= post.title %></h3>
+        <p><%= post.content.substring(0, 120) %>...</p>
+        <p><b>Author:</b> <%= post.author.name %></p>
+        <a class="btn" href="/posts/<%= post._id %>">Read More</a>
+      </div>
+    <% }) %>
+
+    <!-- Pagination: posts ke neeche -->
+    <div style="margin-top:20px;">
+      <% if (page > 1) { %>
+        <a class="btn" href="/dashboard?page=<%= page - 1 %>&search=<%= search %>">Previous</a>
+      <% } %>
+
+      <% if (page < totalPages) { %>
+        <a class="btn" href="/dashboard?page=<%= page + 1 %>&search=<%= search %>">Next</a>
+      <% } %>
+    </div>
+
+  </div>
+
+  <%- include("../partials/footer") %>
+
+</body>
+</html>

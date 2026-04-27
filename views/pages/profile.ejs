@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="container">
+  <div class="card">
+    <h1>My Profile</h1>
+
+    <form action="/profile" method="POST">
+      <input type="text" name="name" value="<%= user.name %>" required>
+
+      <input type="email" value="<%= user.email %>" disabled>
+
+      <textarea name="bio" placeholder="Write your bio"><%= user.bio || "" %></textarea>
+
+      <button class="btn" type="submit">Update Profile</button>
+    </form>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+</html>
